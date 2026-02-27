@@ -1,7 +1,7 @@
 # timeout
 timeout = "1200s"
 # your website url
-baseURL = 'https://bridget-demo.sped0n.com'
+baseURL = 'https://chrisdaly.co.uk'
 # website title
 title = 'Bridget'
 # don't touch this

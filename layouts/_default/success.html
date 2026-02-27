@@ -1,0 +1,15 @@
+{{- define "main" -}}
+  <div class="site-header">
+    <span class="site-header__name">Chris Daly</span>
+  </div>
+  <div class="result-page">
+    <div class="result-page__content">
+      <h1 class="result-page__title">Thank You</h1>
+      <p class="result-page__message">
+        Your order has been placed successfully. You will receive a confirmation email shortly.
+      </p>
+      <a href="/purchase/" class="result-page__link">Continue Browsing</a>
+    </div>
+    {{- partial "nav.html" . -}}
+  </div>
+{{- end -}}

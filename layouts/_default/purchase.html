@@ -1,0 +1,50 @@
+{{- define "main" -}}
+  <div class="site-header">
+    <span class="site-header__name">Chris Daly</span>
+  </div>
+  <div class="purchase-page">
+    <div class="purchase-grid">
+      {{- range .Resources.ByType "image" -}}
+        {{- $img := .Resize (site.Params.loResOpt | default "800x webp Lanczos q60") -}}
+        {{- $name := .Name -}}
+        {{- $id := replaceRE `\.[^.]+$` "" $name -}}
+        <div class="purchase-item" data-image-id="{{- $id -}}" data-image-name="{{- $name -}}">
+          <img src="{{- $img.RelPermalink -}}" alt="{{- .Name -}}" loading="lazy" width="{{- $img.Width -}}" height="{{- $img.Height -}}" />
+          <span class="purchase-item__price">&pound;50</span>
+          <button class="purchase-item__buy" type="button">Buy Print</button>
+        </div>
+      {{- end -}}
+    </div>
+    {{- partial "nav.html" . -}}
+  </div>
+  <script>
+    document.querySelectorAll('.purchase-item__buy').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        var item = btn.closest('.purchase-item')
+        var imageId = item.dataset.imageId
+        var imageName = item.dataset.imageName
+
+        btn.textContent = 'Processing...'
+        btn.disabled = true
+
+        try {
+          var res = await fetch('/api/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageId: imageId, imageName: imageName }),
+          })
+          var data = await res.json()
+          if (data.url) {
+            window.location.href = data.url
+          } else {
+            throw new Error(data.error || 'Unknown error')
+          }
+        } catch (err) {
+          console.error('Checkout error:', err)
+          btn.textContent = 'Buy Print'
+          btn.disabled = false
+        }
+      })
+    })
+  </script>
+{{- end -}}

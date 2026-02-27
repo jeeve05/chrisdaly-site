@@ -1,0 +1,15 @@
+{{- define "main" -}}
+  <div class="site-header">
+    <span class="site-header__name">Chris Daly</span>
+  </div>
+  <div class="result-page">
+    <div class="result-page__content">
+      <h1 class="result-page__title">Order Cancelled</h1>
+      <p class="result-page__message">
+        Your order was not completed. No payment has been taken.
+      </p>
+      <a href="/purchase/" class="result-page__link">Return to Shop</a>
+    </div>
+    {{- partial "nav.html" . -}}
+  </div>
+{{- end -}}

@@ -28,3 +28,6 @@ jsconfig.json
 
 # dummmy file
 bundled/js/critical.js
+
+# Environment variables
+.env
