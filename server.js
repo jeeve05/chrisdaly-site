@@ -6,7 +6,12 @@ import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+let stripe = null
+if (process.env.STRIPE_SECRET_KEY) {
+  stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+} else {
+  console.warn('STRIPE_SECRET_KEY not set — checkout disabled')
+}
 
 const PORT = process.env.PORT || 3000
 const ORIGIN = process.env.ORIGIN || `http://localhost:${PORT}`
@@ -23,6 +28,10 @@ app.post('/api/create-checkout-session', async (req, res) => {
 
     if (!imageId) {
       return res.status(400).json({ error: 'imageId is required' })
+    }
+
+    if (!stripe) {
+      return res.status(503).json({ error: 'Payments not configured' })
     }
 
     const session = await stripe.checkout.sessions.create({
