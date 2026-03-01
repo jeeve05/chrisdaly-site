@@ -27,3 +27,12 @@
 .hidden {
   display: none;
 }
+
+.mobile-stage {
+  margin-top: var(--nav-height);
+  height: calc(var(--window-height) - var(--nav-height));
+
+  img {
+    transform: scale(0.5);
+  }
+}

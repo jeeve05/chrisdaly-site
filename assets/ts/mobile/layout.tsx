@@ -1,8 +1,9 @@
 import { Show, createSignal, type JSX, type Setter } from 'solid-js'
 
 import type { ImageJSON } from '../resources'
+import type { HistoryItem } from '../desktop/layout'
 
-import Collection from './collection'
+import TouchStage from './touchStage'
 import Gallery from './gallery'
 
 /**
@@ -26,15 +27,18 @@ export default function Mobile(props: {
   // states
   const [isOpen, setIsOpen] = createSignal(false)
   const [isAnimating, setIsAnimating] = createSignal(false)
+  const [cordHist, setCordHist] = createSignal<HistoryItem[]>([])
 
   return (
     <>
       <Show when={props.ijs.length > 0}>
-        <Collection
+        <TouchStage
           ijs={props.ijs}
-          isAnimating={isAnimating}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
+          isAnimating={isAnimating}
+          cordHist={cordHist}
+          setCordHist={setCordHist}
         />
         <Gallery
           ijs={props.ijs}
